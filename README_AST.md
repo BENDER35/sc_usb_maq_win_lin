@@ -1,0 +1,58 @@
+# iso-tool
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+ferramienta interactiva y multiplataforma pa baxar ISOs oficiales de Windows y Linux, grabarlas en un pendrive o crear una máquina virtual (VirtualBox o QEMU), con opción de comprimir la VM en ZIP.
+
+## Ficheros principales
+
+- `iso_tool.py`
+- `packaging/build_release.sh`
+- `run.bat`
+- `run.sh`
+- `tests/test_iso_tool.py`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/sc_usb_maq_win_lin.git
+cd sc_usb_maq_win_lin
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+unzip iso-tool-1.0.0-windows-linux.zip
+cd iso-tool-1.0.0
+python3 iso_tool.py --self-test     # Windows: py -3 iso_tool.py --self-test
+sudo dpkg -i iso-tool_1.0.0_all.deb       # Debian / Ubuntu / Linux Mint
+sudo rpm -i iso-tool-1.0.0-1.noarch.rpm   # Fedora / RHEL / openSUSE
+iso-tool --version
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/sc_usb_maq_win_lin`
+- GitLab: `BENDER_5000/sc_usb_maq_win_lin`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.

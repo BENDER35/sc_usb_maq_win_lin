@@ -1,0 +1,66 @@
+# Guía didáctica: iso-tool
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Oxetivu
+
+Aprender a usar `iso_tool.py` pasu a pasu, entender cada opción y comprobar el resultáu.
+
+## Antes d’empezar
+
+ferramienta interactiva y multiplataforma pa baxar ISOs oficiales de Windows y Linux, grabarlas en un pendrive o crear una máquina virtual (VirtualBox o QEMU), con opción de comprimir la VM en ZIP.
+
+## Pasu 1. Preparar l’entornu
+
+```bash
+git clone https://github.com/BENDER35/sc_usb_maq_win_lin.git
+cd sc_usb_maq_win_lin
+chmod +x iso_tool.py
+```
+
+## Pasu 2. Probar de forma segura
+
+Executa primero l’ayuda o’l modo simulación (si esiste) y llee la salida:
+
+```bash
+./iso_tool.py --help
+```
+
+## Pasu 3. Executar un casu real
+
+```bash
+unzip iso-tool-1.0.0-windows-linux.zip
+cd iso-tool-1.0.0
+python3 iso_tool.py --self-test     # Windows: py -3 iso_tool.py --self-test
+sudo dpkg -i iso-tool_1.0.0_all.deb       # Debian / Ubuntu / Linux Mint
+sudo rpm -i iso-tool-1.0.0-1.noarch.rpm   # Fedora / RHEL / openSUSE
+iso-tool --version
+```
+
+## Pasu 4. Comprobar
+
+- Mira los ficheros xeneraos y la salida de terminal.
+- Usa `git status` pa confirmar que nun hai cambeos inesperaos.
+- Si da fallu, vuelve executar con `--help` y revisa los requisitos.
+
+## Exercicios
+
+1. Executa el script con cada opción principal y anota les diferencies.
+2. Cambia un parámetru y esplica cómo cambia’l resultáu.
+3. Restaura l’estáu inicial con `git checkout -- .`.
+
+## Problemes habituales
+
+| Síntoma | Aición |
+|---|---|
+| `Permission denied` | `chmod +x iso_tool.py` |
+| Falta un módulu de Python | `python3 -m pip install <módulu>` |
+| L’espeyu nun sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosariu
+
+- **script**: ficheru con instrucciones pa automatizar una xera.
+- **espeyu**: copia idéntica del repositoriu n’otra plataforma.
+- **dry-run**: simulación que nun cambia nada.
+
+Pa más contestu: Herramienta interactiva y multiplataforma para descargar ISOs oficiales de Windows y Linux, grabarlas en un pendrive o crear una máquina virtual (VirtualBox o QEMU), con opción de comprimir la VM en ZIP..
