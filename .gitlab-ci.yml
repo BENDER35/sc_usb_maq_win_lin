@@ -26,7 +26,7 @@ mirror-from-github:
   script:
     - git clone --mirror https://github.com/BENDER35/sc_usb_maq_win_lin.git /tmp/iso-tool-mirror.git
     - cd /tmp/iso-tool-mirror.git
-    - git remote set-url --push origin "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git remote set-url --push origin "https://oauth2:${MIRROR_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
     - git push --mirror origin
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'

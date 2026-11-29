@@ -135,7 +135,7 @@ shellcheck run.sh
 
 - Orixe: <https://github.com/BENDER35/sc_usb_maq_win_lin>
 - Mirror automáticu: <https://gitlab.com/BENDER_5000/sc_usb_maq_win_lin>
-  - El *pull mirror* nativu de GitLab rique los planes Premium/Ultimate. Nesta cuenta Free sustitúyese pol job `mirror-from-github` de GitLab CI, programáu cada 15 minutos: baxa GitHub y fai `git push --mirror` nel proyeutu de GitLab.
+  - El *pull mirror* nativu de GitLab rique los planes Premium/Ultimate. Nesta cuenta Free sustitúyese pol job `mirror-from-github` de GitLab CI, programáu cada 15 minutos: baxa GitHub y fai `git push --mirror` nel proyeutu de GitLab. Rique la variable CI `MIRROR_TOKEN` (token de proyeutu con permisu `write_repository`).
   - GitHub Actions inclúi un **push mirror** de respaldu que rique'l secretu `GITLAB_TOKEN` (un PAT de GitLab con permisu `write_repository`). Si nun configures el secretu, el job omítese y el mirror de GitLab CI sigue funcionando.
   - El programador creóse con `POST /projects/:id/pipeline_schedules` (`cron: "*/15 * * * *"`, `ref: main`).
 - Releases: ZIP multip plataforma, `.deb` y `.rpm` en <https://github.com/BENDER35/sc_usb_maq_win_lin/releases>.

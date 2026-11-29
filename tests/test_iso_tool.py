@@ -203,6 +203,7 @@ class TestUSB(Base):
                 it.write_usb("/dev/sdb", iso, self.logger)
         self.assertEqual(iso.read_bytes(), b"x")
 
+    @unittest.skipIf(sys.platform == "win32", "la ruta dd es exclusiva de Unix")
     def test_dd_command_contains_device(self):
         iso = self.root / "test.iso"
         iso.write_bytes(b"x" * 1024)
@@ -218,6 +219,25 @@ class TestUSB(Base):
             it.write_usb("/dev/sdb", iso, self.logger, assume_yes=True)
         self.assertTrue(any(c[0] == "dd" and any("of=/dev/sdb" in a for a in c)
                             for c in calls))
+
+    @unittest.skipUnless(sys.platform == "win32", "requiere Windows")
+    def test_windows_raw_write_uses_physical_drive(self):
+        iso = self.root / "test.iso"
+        iso.write_bytes(b"x" * 1024)
+        device = r"\\.\PhysicalDrive9"
+        calls = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        opened = mock.mock_open()
+        with mock.patch.object(it, "list_devices", return_value=[]), \
+             mock.patch.object(it.subprocess, "run", side_effect=fake_run), \
+             mock.patch("builtins.open", opened):
+            it.write_usb(device, iso, self.logger, assume_yes=True)
+        opened.assert_any_call(device, "wb")
+        self.assertTrue(any(c[0] == "diskpart" for c in calls))
 
 
 class TestVM(Base):
