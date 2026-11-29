@@ -37,5 +37,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/sc_usb_maq_win_lin.git"
-          git push gitlab "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          # GitHub es la fuente de verdad: sobrescribe la rama del mirror.
+          git push --force gitlab "HEAD:refs/heads/${GITHUB_REF_NAME}"
           echo "Mirror actualizado en $GITLAB_REPO"

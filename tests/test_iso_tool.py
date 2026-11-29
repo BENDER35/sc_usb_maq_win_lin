@@ -234,6 +234,7 @@ class TestUSB(Base):
         opened = mock.mock_open()
         with mock.patch.object(it, "list_devices", return_value=[]), \
              mock.patch.object(it.subprocess, "run", side_effect=fake_run), \
+             mock.patch.object(it.os, "fsync"), \
              mock.patch("builtins.open", opened):
             it.write_usb(device, iso, self.logger, assume_yes=True)
         opened.assert_any_call(device, "wb")
