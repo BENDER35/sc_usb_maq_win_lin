@@ -1,0 +1,40 @@
+name: Mirror to GitLab
+
+# Respaldo del mirror. GitLab ya tiene un pull mirror configurado desde este
+# repositorio, así que este workflow es opcional: solo se ejecuta si existe
+# el secreto GITLAB_TOKEN (PAT de GitLab con permiso write_repository).
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      GITLAB_REPO: https://gitlab.com/BENDER_5000/sc_usb_maq_win_lin.git
+    steps:
+      - name: Check if token is configured
+        id: check
+        run: |
+          if [ -n "$GITLAB_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "GITLAB_TOKEN not set: skipping push mirror (GitLab pull mirror remains active)."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Push mirror
+        if: steps.check.outputs.enabled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/sc_usb_maq_win_lin.git"
+          git push gitlab "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          echo "Mirror actualizado en $GITLAB_REPO"

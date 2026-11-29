@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.iso
+*.iso.part
+*.ova
+*.vdi
+*.qcow2
+*.zip
+*.deb
+*.rpm
+dist/
+build/
+rpmbuild/
+*.log
+.DS_Store
+Thumbs.db

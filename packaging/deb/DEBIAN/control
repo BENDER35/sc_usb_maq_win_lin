@@ -1,0 +1,13 @@
+Package: iso-tool
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8)
+Maintainer: BENDER35 <grandrodri3@gmail.com>
+Homepage: https://github.com/BENDER35/sc_usb_maq_win_lin
+Description: interactive ISO downloader, USB writer and VM creator
+ Cross-platform command line tool to download official Windows and Linux
+ ISOs, write them to a USB drive and create VirtualBox or QEMU virtual
+ machines, optionally compressed as ZIP. Includes documentation in Spanish,
+ English and Asturian.
