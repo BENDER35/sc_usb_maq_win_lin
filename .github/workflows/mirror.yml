@@ -1,8 +1,9 @@
 name: Mirror to GitLab
 
-# Respaldo del mirror. GitLab ya tiene un pull mirror configurado desde este
-# repositorio, así que este workflow es opcional: solo se ejecuta si existe
-# el secreto GITLAB_TOKEN (PAT de GitLab con permiso write_repository).
+# Respaldo del mirror. GitLab ya sincroniza este repositorio mediante un job
+# programado de GitLab CI (el pull mirror nativo es Premium/Ultimate), así que
+# este workflow es opcional: solo se ejecuta si existe el secreto GITLAB_TOKEN
+# (PAT de GitLab con permiso write_repository).
 on:
   push:
     branches: [main, master]

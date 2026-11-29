@@ -135,8 +135,9 @@ shellcheck run.sh
 
 - Origen: <https://github.com/BENDER35/sc_usb_maq_win_lin>
 - Mirror automático: <https://gitlab.com/BENDER_5000/sc_usb_maq_win_lin>
-  - GitLab tiene configurado un **pull mirror** desde GitHub.
-  - GitHub Actions incluye un **push mirror** de respaldo que requiere el secreto `GITLAB_TOKEN` (un PAT de GitLab con permiso `write_repository`). Si no configuras el secreto, el job se omite y el pull mirror sigue funcionando.
+  - El *pull mirror* nativo de GitLab requiere el plan Premium/Ultimate. En esta cuenta Free se sustituye por el job `mirror-from-github` de GitLab CI, programado cada 15 minutos: clona GitHub y hace `git push --mirror` en el proyecto de GitLab.
+  - GitHub Actions incluye un **push mirror** de respaldo que requiere el secreto `GITLAB_TOKEN` (un PAT de GitLab con permiso `write_repository`). Si no configuras el secreto, el job se omite y el mirror de GitLab CI sigue funcionando.
+  - El programador se creó con: `POST /projects/:id/pipeline_schedules` (`cron: "*/15 * * * *"`, `ref: main`).
 - Releases: ZIP multiplataforma, `.deb` y `.rpm` en <https://github.com/BENDER35/sc_usb_maq_win_lin/releases>.
 - Para construir los paquetes localmente: `bash packaging/build_release.sh`.
 

@@ -2,6 +2,7 @@ image: python:3.11-slim
 
 stages:
   - test
+  - mirror
 
 variables:
   PYTHONDONTWRITEBYTECODE: "1"
@@ -14,3 +15,21 @@ unit-tests:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
+
+# La función de mirror nativa de GitLab requiere Premium/Ultimate.
+# Este job la sustituye en el plan Free: cada 15 minutos (pipeline
+# programado) trae el estado de GitHub y lo empuja a este proyecto.
+mirror-from-github:
+  stage: mirror
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git >/dev/null
+  script:
+    - git clone --mirror https://github.com/BENDER35/sc_usb_maq_win_lin.git /tmp/iso-tool-mirror.git
+    - cd /tmp/iso-tool-mirror.git
+    - git remote set-url --push origin "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git push --mirror origin
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: manual
+      allow_failure: true
