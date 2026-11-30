@@ -64,3 +64,9 @@ iso-tool --version
 - **dry-run**: simulation that changes nothing.
 
 For more context: Herramienta interactiva y multiplataforma para descargar ISOs oficiales de Windows y Linux, grabarlas en un pendrive o crear una máquina virtual (VirtualBox o QEMU), con opción de comprimir la VM en ZIP..
+
+## Appendix: Windows
+
+1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
+2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
+3. Verify with `git status` and `git ls-remote` on both platforms.
