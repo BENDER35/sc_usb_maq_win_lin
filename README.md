@@ -1,4 +1,9 @@
-# iso-tool
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_usb_maq_win_lin
+- GitLab: https://gitlab.com/BENDER_5000/sc_usb_maq_win_lin
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 [![Tests](https://github.com/BENDER35/sc_usb_maq_win_lin/actions/workflows/tests.yml/badge.svg)](https://github.com/BENDER35/sc_usb_maq_win_lin/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
